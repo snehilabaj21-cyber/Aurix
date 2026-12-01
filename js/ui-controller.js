@@ -162,7 +162,7 @@
   $('ai-prompt').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) runAI(); });
 
   /* ----- header actions ----- */
-  // STL export needs a signed-in, subscribed account ($20/month): signed out -> sign in, not subscribed -> the subscribe popup
+  // STL export needs a signed-in, subscribed account ($60/month): signed out -> sign in, not subscribed -> the subscribe popup
   const exportStl = async (compensate) => {
     if (!me) { toast('Sign in to export STL files'); setAuthMode(false); openModal('auth-modal'); return; }
     if (!AurixCloud.isSubscribed(sub)) await refreshSub(); // they may have just subscribed
