@@ -3,3 +3,7 @@
 # never commit notes containing API keys
 *API keys*.txt
 *api keys*.txt
+
+# course reports with student IDs stay off GitHub
+Aurix Discovery report.docx
+Aurix discovery report.pdf
