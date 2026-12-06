@@ -41,10 +41,6 @@ A Rapaport article quotes recruiters describing the hardest bench-jeweler hiring
 - Add the 1,879 manufacturers and an unknown number of non-employer designers and online sellers (BLS: 32,800 jewelers, one-third self-employed, about 10,000).
 - **Do not quote a single market number to investors from this section yet.**
 
-### Not verified
-- Census counts are now filled (see table). Non-employer businesses (no payroll) are not in CBP; the Census Nonemployer Statistics would cover them and were not checked.
-- Number of custom-capable jewelers, number of CAD designers employed, and Etsy custom-jewelry seller count.
-
 ---
 
 ## 2. What do they use today?
