@@ -1,10 +1,10 @@
 # Aurix PRD
 
-Last updated: 2026-11-30. Describes the code on the `main` branch (commit `901c166`) plus the later change of the subscription to $60 a month.
+Last updated: 2026-11-30. Describes the code on the `main` branch (commit `901c166`) plus the later change of the subscription to $59.99 a month.
 
 ## Overview
 
-Aurix is a browser-based jewelry design studio with a design marketplace. A user designs a **ring, pendant or name plate** with controls or a short text prompt, sees an estimated price, metal weight and casting check as the design changes, and can save it, export it, or list it for sale. Buyers pay for listed designs by card, and a $60/month subscription unlocks STL export.
+Aurix is a browser-based jewelry design studio with a design marketplace. A user designs a **ring, pendant or name plate** with controls or a short text prompt, sees an estimated price, metal weight and casting check as the design changes, and can save it, export it, or list it for sale. Buyers pay for listed designs by card, and a $59.99/month subscription unlocks STL export.
 
 The front end is static HTML, CSS and JavaScript (Three.js). The backend is Supabase (accounts, database, two Edge Functions), with Stripe for payments and SendGrid for email.
 
@@ -114,7 +114,7 @@ What the STL does **not** contain:
 | F25 | Contact sharing | Off by default. A buyer can share saved contact details with the sellers in one order |
 | F26 | Seller dashboard | Listing, like, sale, delivery and revenue totals; 14-day sales and likes chart; public name and bio; edit, publish and remove listings; mark orders delivered |
 | F27 | Reviews | 1 to 5 stars and a comment, once per design, only by a buyer (enforced by the database) |
-| F28 | Subscription | $60/month for new subscriptions through Stripe Checkout (earlier ones keep their original price); manage or cancel in Stripe's billing portal. `active` and `trialing` unlock export |
+| F28 | Subscription | $59.99/month for new subscriptions through Stripe Checkout (earlier ones keep their original price); manage or cancel in Stripe's billing portal. `active` and `trialing` unlock export |
 | F29 | Email | Welcome, order confirmation, new sale, delivery and new review through SendGrid; password reset through Supabase Auth with SMTP set up separately. Does nothing until SendGrid is configured |
 
 If the listings table is missing, the marketplace falls back to a demo that stores listings in the browser.
@@ -132,7 +132,7 @@ Three different amounts appear in the product.
 
    All rates are hard-coded placeholders in `js/pricing-engine.js`, not market data or supplier quotes.
 2. **Listing price** of a digital design, chosen by the seller. The publish form suggests about 2% of the studio estimate. Featured designs cost $8 to $38.
-3. **Subscription**, $60/month, for STL export.
+3. **Subscription**, $59.99/month, for STL export.
 
 ## Data, payments and security
 
@@ -204,12 +204,12 @@ No analytics exist, so there are no baselines or results.
 - Casting has worked for rings; STL files may still fail in printing or casting, and "Cast ready" could be over-trusted.
 - Selling designs without payouts is not workable for real sellers.
 - Weak access control lets people use paid designs and export without paying.
-- Demand and willingness to pay for the $60 plan are not established.
+- Demand and willingness to pay for the $59.99 plan are not established.
 
 ## Open questions
 
 - [ ] Who is the primary buyer: independent designers, jewelers or storefront owners?
-- [ ] Is $60/month for STL export the right price and unit?
+- [ ] Is $59.99/month for STL export the right price and unit?
 - [ ] What share of a design sale does a seller get, and how are they paid?
 - [ ] Should the prompt assistant stay rule-based or move to a language model?
 - [ ] Should Aurix connect designs to manufacturers?
