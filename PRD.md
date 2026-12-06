@@ -1,6 +1,6 @@
 # Aurix PRD
 
-Last updated: 2026-11-30. Describes the code on the `main` branch (commit `901c166`) plus the later change of the subscription to $59.99 a month.
+Last updated: 2026-12-06. Describes the code on the `main` branch (commit `901c166`) plus the later change of the subscription to $59.99 a month.
 
 ## Overview
 
@@ -20,7 +20,7 @@ Aurix started from a guide modelled on AI jewelry design platforms such as Penci
 | Design studio | Built. Prices and weights are estimates |
 | Prompt assistant | Built. **Rule-based keyword matching, not an AI model** |
 | Accounts, saved designs, marketplace, seller dashboard | Built |
-| Card payments and subscription | Run in **Stripe test mode** only; no real money has moved. A card payment, the webhook delivery and a subscribe-then-export flow succeeded. Cancelling a subscription has no recorded test |
+| Card payments and subscription | Run in **Stripe test mode** only; no real money has moved. A card payment, the webhook delivery and a subscribe-then-export flow succeeded. On 2026-12-06 a $59.99/month test subscription was bought and then cancelled in Stripe's billing portal (cancels at the end of the period). Whether Aurix's own record updates after a cancel has not been checked |
 | Email | Code and database triggers built. Delivery through SendGrid is not confirmed |
 | Seller payouts | **Do not exist** |
 | Craftsman or manufacturer marketplace | **Does not exist.** Aurix does not connect buyers to anyone who makes the piece |
@@ -195,7 +195,7 @@ No analytics exist, so there are no baselines or results.
 1. **Done:** ring studio, prompt assistant, price estimate, casting check, STL, spec sheet.
 2. **Done:** pendants and name plates, accounts, saved designs, marketplace, seller tools.
 3. **Done in test mode:** card payments and subscription.
-4. **Next, proposed:** validate casting across more designs and products; confirm email delivery; test subscription cancellation; enforce paid access on the server; test phones and browsers.
+4. **Next, proposed:** validate casting across more designs and products; confirm email delivery; check that Aurix's subscription record updates after a cancel; enforce paid access on the server; test phones and browsers.
 5. **Before real money:** activate Stripe live mode (keys, webhook, billing portal), add refund and dispute handling, decide on and build seller payouts, and replace placeholder prices or label them clearly.
 
 ## Risks
