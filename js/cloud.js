@@ -94,7 +94,7 @@ const AurixCloud = (() => {
   const payCreate = (items, share) => pay({ action: 'create', items, share: !!share });
   const payComplete = (paymentId) => pay({ action: 'complete', id: paymentId });
 
-  /* subscription ($60/month, Stripe Billing): unlocks STL export. The row is written only by the server from Stripe's data. */
+  /* subscription ($59.99/month, Stripe Billing): unlocks STL export. The row is written only by the server from Stripe's data. */
   async function getSubscription(userId) {
     const { data, error } = await db.from('subscriptions').select('status,current_period_end,cancel_at_period_end').eq('user_id', userId).maybeSingle();
     if (error) throw error;

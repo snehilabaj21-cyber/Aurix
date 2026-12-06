@@ -52,8 +52,8 @@ async function finalize(ref: string, userId?: string): Promise<{ order_id?: stri
   return { order_id: oid };
 }
 
-/* ----- subscription ($60 / month): unlocks STL export ----- */
-const PLAN_KEY = 'aurix_pro_monthly_60', PLAN_CENTS = 6000; // change PLAN_CENTS (and PLAN_KEY, to make a new price) to change the price
+/* ----- subscription ($59.99/month): unlocks STL export ----- */
+const PLAN_KEY = 'aurix_pro_monthly_5999', PLAN_CENTS = 5999; // change PLAN_CENTS (and PLAN_KEY, to make a new price) to change the price
 const SITES = ['https://aurix-seven-vert.vercel.app', 'http://localhost:8080'];
 const LIVE = ['active', 'trialing'];
 

@@ -62,7 +62,7 @@ When adding a design setting, update `DEFAULTS`, the control in `index.html`, it
 | If you change | Also change |
 | --- | --- |
 | `FEATURED` in `js/marketplace.js` (IDs, titles, sellers, prices) | The list inside `prepare_checkout()`, using a **new** migration |
-| `PLAN_CENTS` in `stripe-checkout` | `PLAN_KEY` (so Stripe creates a new price) and the "$60" text in `index.html` |
+| `PLAN_CENTS` in `stripe-checkout` | `PLAN_KEY` (so Stripe creates a new price) and the "$59.99" text in `index.html` |
 | The live site address | `SITES` in `stripe-checkout`, `SITE_URL` for `send-email`, `supabase/config.toml`, `README.md`, and the `send-email` default |
 | The Supabase project | URL and publishable key in `js/cloud.js`, and the URL and anon key in the email migration's `notify_email()` (replace the function in a new migration) |
 | Colors in `css/aurix.css` | The Stripe form `appearance` in `js/shop.js`, email colors in `emails.ts`, and `design.md` |
