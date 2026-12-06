@@ -78,12 +78,32 @@ const AurixCloud = (() => {
     if (error) throw error;
   }
 
-  /* demo checkout: no payment is taken (see supabase/migrations/*_orders.sql) */
-  async function placeOrder(items, share) {
-    const { data, error } = await db.rpc('place_order', { p_items: items, p_share: !!share });
+  /* payments: cards through Stripe, via the stripe-checkout edge function.
+     The function prices the cart itself and only creates the order after the money is captured. */
+  async function pay(body) {
+    const { data, error } = await db.functions.invoke('stripe-checkout', { body });
+    if (error) {
+      let msg = error.message, retry = false;
+      try { const j = await error.context.json(); if (j.error) msg = j.error; retry = !!j.retry; } catch (e) { /* keep the generic message */ }
+      throw Object.assign(new Error(msg), { retry });
+    }
+    if (data && data.error) throw new Error(data.error);
+    return data;
+  }
+  const paymentConfig = () => pay({ action: 'config' });
+  const payCreate = (items, share) => pay({ action: 'create', items, share: !!share });
+  const payComplete = (paymentId) => pay({ action: 'complete', id: paymentId });
+
+  /* subscription ($60/month, Stripe Billing): unlocks STL export. The row is written only by the server from Stripe's data. */
+  async function getSubscription(userId) {
+    const { data, error } = await db.from('subscriptions').select('status,current_period_end,cancel_at_period_end').eq('user_id', userId).maybeSingle();
     if (error) throw error;
     return data;
   }
+  const isSubscribed = (s) => !!s && (s.status === 'active' || s.status === 'trialing');
+  const syncSubscription = () => pay({ action: 'sub_sync' });
+  const startSubscription = async () => (await pay({ action: 'subscribe', return_url: location.origin + '/' })).url;
+  const manageSubscription = async () => (await pay({ action: 'manage', return_url: location.origin + '/' })).url;
   async function listOrders() {
     const { data, error } = await db.from('orders')
       .select('id,created_at,order_items(id,listing_ref,title,seller_name,price,config,thumbnail,status,shared_contact)')
@@ -160,5 +180,5 @@ const AurixCloud = (() => {
     if (error) throw error;
   }
 
-  return { user, onAuth, signIn, signUp, signOut, resetPassword, updatePassword, saveDesign, listDesigns, deleteDesign, listListings, myLikes, publishListing, deleteListing, setLike, placeOrder, listOrders, listSales, listMyListings, updateListing, setItemStatus, getAccount, saveAccount, likesSince, getProfile, saveProfile, listReviews, addReview, deleteReview };
+  return { user, onAuth, signIn, signUp, signOut, resetPassword, updatePassword, saveDesign, listDesigns, deleteDesign, listListings, myLikes, publishListing, deleteListing, setLike, paymentConfig, payCreate, payComplete, getSubscription, isSubscribed, syncSubscription, startSubscription, manageSubscription, listOrders, listSales, listMyListings, updateListing, setItemStatus, getAccount, saveAccount, likesSince, getProfile, saveProfile, listReviews, addReview, deleteReview };
 })();
