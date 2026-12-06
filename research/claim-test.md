@@ -83,6 +83,3 @@ Date: 2026-10-27. Window: about April 2025 to October 2026.
 2. Run the same 20 against a human CAD designer on cost and turnaround ($25-$62/hr, see opportunity-scan.md).
 3. Ask 30 jewelers what they would trust to send straight to casting.
 4. Look for any independent report on the May 2026 Pencil agent results after six months.
-
-## Not verified
-- Pencil agent date and the Star Gems announcement date (inferred); no customer outcomes for any launch; no independent jewelry benchmark; the model names in the text-to-3D benchmarks, TRELLIS.2 details, GemFind's 2010 launch page and the Jewelers of America 14% figure come from search summaries.

@@ -64,10 +64,3 @@ All of this is my inference from the five products above. Mark: **[UNVERIFIED]**
 **Closest direct competitor:** Pencil. Its ring, pendant and nameplate builders match three of Aurix's design tools, it launched an AI jewellery CAD agent in May 2026, and its reviewers say STL exports are print-ready. **[UNVERIFIED]** whether Pencil supports earrings or accurate-dimension advanced design.
 
 **Weak evidence caution:** The products with the best scores have almost no reviews (2-3 each), so the lack of complaints is not evidence they serve users well. The only well-reviewed product here (Kickflip) is not jewelry-specific.
-
-## Not verified / not found
-- Pencil's own pricing page (the Shopify listing price was used), and Pencil's funding beyond an aggregator.
-- GemArt AI pricing and reviews.
-- Funding for GemFind, Kickflip and Stuller.
-- Current MatrixGold review-site complaints (Capterra and G2 block automated access).
-- Complaints for Pencil and GemFind: none exist in what I could read, so the "three complaints" were not available.
