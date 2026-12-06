@@ -25,7 +25,7 @@ Aurix started from a guide modelled on AI jewelry design platforms such as Penci
 | Seller payouts | **Do not exist** |
 | Craftsman or manufacturer marketplace | **Does not exist.** Aurix does not connect buyers to anyone who makes the piece |
 | Physical orders, production and shipping | Do not exist. A purchase gives access to a digital design |
-| Casting validation | No record of an exported STL being checked in a slicer, printed or cast |
+| Casting validation | Photos (Dec 2026) show Aurix ring designs printed as blue resin wax models, with a resin-printer slicer open beside the studio. Aurix designs have also been cast and made into rings for real clients (Dec 2026) |
 
 On 2026-11-29 the Supabase project address did not resolve. On 2026-11-30 it resolved, the live site returned HTTP 200, and the payment function reported that it was configured with a test publishable key. The live `index.html`, stylesheet and six of the scripts checked matched this code. Sign-in, orders and payments were not re-tested end to end on that date.
 
@@ -35,7 +35,7 @@ On 2026-11-29 the Supabase project address did not resolve. On 2026-11-30 it res
 
 - A first-time user reaches a design they like within 2 minutes, using a prompt or the controls.
 - Every change updates the 3D model, estimated price and casting check right away.
-- Exported STL files become usable for wax printing and casting (not yet proven).
+- Exported STL files become usable for wax printing and casting (working for real client rings).
 - A designer can publish a design, sell access to it and see their sales.
 
 **Non-goals (current version)**
@@ -195,13 +195,13 @@ No analytics exist, so there are no baselines or results.
 1. **Done:** ring studio, prompt assistant, price estimate, casting check, STL, spec sheet.
 2. **Done:** pendants and name plates, accounts, saved designs, marketplace, seller tools.
 3. **Done in test mode:** card payments and subscription.
-4. **Next, proposed:** validate STL output with a real caster; confirm email delivery; test subscription cancellation; enforce paid access on the server; test phones and browsers.
+4. **Next, proposed:** validate casting across more designs and products; confirm email delivery; test subscription cancellation; enforce paid access on the server; test phones and browsers.
 5. **Before real money:** activate Stripe live mode (keys, webhook, billing portal), add refund and dispute handling, decide on and build seller payouts, and replace placeholder prices or label them clearly.
 
 ## Risks
 
 - Placeholder estimates may be read as real quotes.
-- Unverified STL files may fail in printing or casting; "Cast ready" could be over-trusted.
+- Casting has worked for rings; STL files may still fail in printing or casting, and "Cast ready" could be over-trusted.
 - Selling designs without payouts is not workable for real sellers.
 - Weak access control lets people use paid designs and export without paying.
 - Demand and willingness to pay for the $60 plan are not established.

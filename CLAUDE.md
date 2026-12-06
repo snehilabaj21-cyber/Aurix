@@ -107,7 +107,7 @@ Do not describe Aurix as doing more than it does, in code, interface text or doc
 - There are no seller payouts, refunds or dispute handling.
 - Payments have run in Stripe test mode only.
 - Prices and weights are estimates built on placeholder rates.
-- STL files have no recorded slicer, print or casting validation.
+- STL files have been printed as resin wax models (photos), and Aurix designs have been cast and made into rings for real clients.
 - The STL subscription check is in the browser and can be bypassed.
 
 ## Git and deployment
